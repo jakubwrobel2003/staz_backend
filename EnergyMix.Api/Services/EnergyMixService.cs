@@ -2,10 +2,6 @@ using EnergyMix.Api.Models;
 
 namespace EnergyMix.Api.Services;
 
-/// <summary>
-/// Groups half-hourly Carbon Intensity generation-mix data by calendar day and
-/// computes each day's average fuel shares and clean-energy percentage.
-/// </summary>
 public sealed class EnergyMixService(ICarbonIntensityClient client, TimeProvider timeProvider) : IEnergyMixService
 {
     private const int DaysToShow = 3;
@@ -21,11 +17,6 @@ public sealed class EnergyMixService(ICarbonIntensityClient client, TimeProvider
         return ComputeDailyMixes(intervals, todayUtc, DaysToShow);
     }
 
-    /// <summary>
-    /// Pure computation: buckets intervals by their UTC calendar date and averages each
-    /// fuel's share within a bucket. Exposed internally so it can be unit tested without
-    /// a network call.
-    /// </summary>
     internal static IReadOnlyList<DailyEnergyMix> ComputeDailyMixes(
         IReadOnlyList<GenerationInterval> intervals, DateOnly startDate, int days)
     {

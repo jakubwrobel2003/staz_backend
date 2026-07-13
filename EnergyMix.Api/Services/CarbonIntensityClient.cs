@@ -6,10 +6,6 @@ namespace EnergyMix.Api.Services;
 public sealed class CarbonIntensityClientException(string message, Exception? inner = null)
     : Exception(message, inner);
 
-/// <summary>
-/// HTTP client for the public Carbon Intensity API's generation-mix endpoint.
-/// https://carbon-intensity.github.io/api-definitions/?shell#get-generation-from-to
-/// </summary>
 public sealed class CarbonIntensityClient(HttpClient httpClient, ILogger<CarbonIntensityClient> logger)
     : ICarbonIntensityClient
 {

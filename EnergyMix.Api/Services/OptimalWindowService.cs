@@ -4,10 +4,6 @@ namespace EnergyMix.Api.Services;
 
 public sealed class InsufficientForecastDataException(string message) : Exception(message);
 
-/// <summary>
-/// Slides a fixed-size window over the half-hourly forecast to find the period with the
-/// highest average clean-energy share, per settlement periods (30 min each).
-/// </summary>
 public sealed class OptimalWindowService(ICarbonIntensityClient client, TimeProvider timeProvider) : IOptimalWindowService
 {
     private const int ForecastHorizonHours = 48;
@@ -35,9 +31,6 @@ public sealed class OptimalWindowService(ICarbonIntensityClient client, TimeProv
         return new DateTime(value.Year, value.Month, value.Day, value.Hour, minutes, 0, DateTimeKind.Utc);
     }
 
-    /// <summary>
-    /// Pure computation over already-fetched intervals, exposed internally for unit testing.
-    /// </summary>
     internal static OptimalWindowResult FindBestWindow(IReadOnlyList<GenerationInterval> intervals, int windowHours)
     {
         var periodsNeeded = windowHours * 2;
