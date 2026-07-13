@@ -1,0 +1,5 @@
+**/bin/
+**/obj/
+EnergyMix.Api.Tests/
+.vs/
+*.md
